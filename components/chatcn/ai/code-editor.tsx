@@ -1,5 +1,11 @@
 "use client";
-import React, { createContext, useContext, useRef, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import Editor, { EditorProps, Monaco } from "@monaco-editor/react";
 import type { editor } from "monaco-editor";
 import { cn } from "@/lib/utils";
@@ -31,6 +37,40 @@ export const SPINNER_ANIMATION = {
 export const PULSE_ANIMATION = {
   animate: { opacity: [1, 0.5, 1] },
   transition: { duration: 2, repeat: Infinity },
+};
+
+const GITHUB_DARK_THEME = "github-dark";
+let githubDarkThemeRegistered = false;
+
+const registerGithubDarkTheme = (monaco: Monaco) => {
+  if (githubDarkThemeRegistered) return;
+
+  monaco.editor.defineTheme(GITHUB_DARK_THEME, {
+    base: "vs-dark",
+    inherit: true,
+    rules: [
+      { token: "comment", foreground: "8b949e", fontStyle: "italic" },
+      { token: "keyword", foreground: "ff7b72" },
+      { token: "string", foreground: "a5d6ff" },
+      { token: "number", foreground: "d2a8ff" },
+      { token: "type.identifier", foreground: "7ee787" },
+      { token: "identifier", foreground: "c9d1d9" },
+    ],
+    colors: {
+      "editor.background": "#0d1117",
+      "editor.foreground": "#c9d1d9",
+      "editorLineNumber.foreground": "#30363d",
+      "editorLineNumber.activeForeground": "#8b949e",
+      "editorCursor.foreground": "#c9d1d9",
+      "editor.selectionBackground": "#264f78",
+      "editor.inactiveSelectionBackground": "#1f2a3a",
+      "editor.lineHighlightBackground": "#161b22",
+      "editorIndentGuide.background": "#21262d",
+      "editorIndentGuide.activeBackground": "#30363d",
+    },
+  });
+
+  githubDarkThemeRegistered = true;
 };
 
 export type Language = { value: string; label: string; icon?: string };
@@ -221,11 +261,15 @@ export function CodeEditorArea({
     editorRef,
     setCursorPosition,
   } = useCodeEditor();
+  const monacoRef = useRef<Monaco | null>(null);
 
   const handleMount = (
     editor: editor.IStandaloneCodeEditor,
     monaco: Monaco,
   ) => {
+    monacoRef.current = monaco;
+    registerGithubDarkTheme(monaco);
+    monaco.editor.setTheme(theme);
     editorRef.current = editor;
     editor.onDidChangeCursorPosition((e) =>
       setCursorPosition(e.position.lineNumber, e.position.column),
@@ -240,6 +284,12 @@ export function CodeEditorArea({
     });
     props.onMount?.(editor, monaco);
   };
+
+  useEffect(() => {
+    if (monacoRef.current) {
+      monacoRef.current.editor.setTheme(theme);
+    }
+  }, [theme]);
 
   return (
     <div className={cn("relative overflow-hidden", className)}>
@@ -380,7 +430,7 @@ export function CodeEditor({
   language = "python",
   onLanguageChange,
   languages = DEFAULT_LANGUAGES,
-  theme = "vs-dark",
+  theme = GITHUB_DARK_THEME,
   disabled = false,
   children,
   className,

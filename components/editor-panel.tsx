@@ -1,3 +1,7 @@
+import { Badge } from "@/components/ui/badge";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CodeIcon } from "@hugeicons/core-free-icons";
+
 type EditorState = {
   text: string;
   color: string;
@@ -8,6 +12,7 @@ type EditorState = {
 type EditorPanelProps = {
   editor: EditorState;
   selected: boolean;
+  selectedTag?: string | null;
   onTextChange: (value: string) => void;
   onColorChange: (value: string) => void;
   onFontSizeChange: (value: number) => void;
@@ -19,6 +24,7 @@ export type { EditorState, EditorPanelProps };
 export default function EditorPanel({
   editor,
   selected,
+  selectedTag,
   onTextChange,
   onColorChange,
   onFontSizeChange,
@@ -26,7 +32,24 @@ export default function EditorPanel({
 }: EditorPanelProps) {
   return (
     <aside className="sticky top-4 rounded-md border border-border bg-background p-4 text-foreground">
-      <div className="mb-4 text-sm font-semibold tracking-wide">Editor</div>
+      <div className="mb-4 flex items-center justify-between text-sm font-semibold tracking-wide">
+        <span>Editor</span>
+        {selectedTag ? (
+          <Badge
+            variant="default"
+            className="gap-1.5 bg-blue-600 text-[0.625rem] text-white uppercase tracking-[0.2em] "
+          >
+            <span data-icon="inline-start" className="flex items-center">
+              <HugeiconsIcon
+                icon={CodeIcon}
+                strokeWidth={2}
+                className="size-3"
+              />
+            </span>
+            {selectedTag}
+          </Badge>
+        ) : null}
+      </div>
       <div className="text-xs font-medium uppercase text-muted-foreground">
         Content
       </div>
@@ -35,7 +58,7 @@ export default function EditorPanel({
         onChange={(event) => onTextChange(event.target.value)}
         placeholder={selected ? "Edit text" : "Select an element"}
         rows={4}
-        className="mt-2 w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm"
+        className="mt-2 w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-left text-sm"
         disabled={!selected}
       />
 
