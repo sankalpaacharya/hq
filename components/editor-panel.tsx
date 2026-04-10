@@ -1,7 +1,8 @@
 type EditorState = {
   text: string;
   color: string;
-  borderRadius: number;
+  fontSize: number;
+  fontWeight: number;
 };
 
 type EditorPanelProps = {
@@ -9,7 +10,8 @@ type EditorPanelProps = {
   selected: boolean;
   onTextChange: (value: string) => void;
   onColorChange: (value: string) => void;
-  onBorderRadiusChange: (value: number) => void;
+  onFontSizeChange: (value: number) => void;
+  onFontWeightChange: (value: number) => void;
 };
 
 export type { EditorState, EditorPanelProps };
@@ -19,29 +21,13 @@ export default function EditorPanel({
   selected,
   onTextChange,
   onColorChange,
-  onBorderRadiusChange,
+  onFontSizeChange,
+  onFontWeightChange,
 }: EditorPanelProps) {
   return (
-    <aside
-      style={{
-        position: "sticky",
-        top: 24,
-        borderRadius: 18,
-        background: "#0f172a",
-        color: "#e2e8f0",
-        padding: 20,
-        boxShadow: "0 18px 35px rgba(15, 23, 42, 0.25)",
-        border: "1px solid rgba(148, 163, 184, 0.18)",
-      }}
-    >
-      <div
-        style={{ marginBottom: 16, fontWeight: 600, letterSpacing: "0.02em" }}
-      >
-        Editor
-      </div>
-      <div
-        style={{ fontSize: 12, textTransform: "uppercase", color: "#94a3b8" }}
-      >
+    <aside className="sticky top-4 rounded-md border border-border bg-background p-4 text-foreground">
+      <div className="mb-4 text-sm font-semibold tracking-wide">Editor</div>
+      <div className="text-xs font-medium uppercase text-muted-foreground">
         Content
       </div>
       <textarea
@@ -49,81 +35,62 @@ export default function EditorPanel({
         onChange={(event) => onTextChange(event.target.value)}
         placeholder={selected ? "Edit text" : "Select an element"}
         rows={4}
-        style={{
-          marginTop: 8,
-          width: "100%",
-          borderRadius: 12,
-          border: "1px solid rgba(148, 163, 184, 0.2)",
-          padding: 10,
-          background: "#111827",
-          color: "#e2e8f0",
-          resize: "vertical",
-          fontSize: 14,
-        }}
+        className="mt-2 w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm"
         disabled={!selected}
       />
 
-      <div
-        style={{
-          marginTop: 18,
-          fontSize: 12,
-          textTransform: "uppercase",
-          color: "#94a3b8",
-        }}
-      >
+      <div className="mt-5 text-xs font-medium uppercase text-muted-foreground">
         Style
       </div>
-      <div style={{ display: "grid", gap: 12, marginTop: 10 }}>
-        <label style={{ display: "grid", gap: 6, fontSize: 12 }}>
+      <div className="mt-3 grid gap-3">
+        <label className="grid gap-2 text-xs">
           Color
           <input
             type="color"
             value={editor.color}
             onChange={(event) => onColorChange(event.target.value)}
             disabled={!selected}
-            style={{
-              width: "100%",
-              height: 38,
-              borderRadius: 10,
-              border: "1px solid rgba(148, 163, 184, 0.3)",
-              background: "#111827",
-            }}
+            className="h-9 w-full rounded-md border border-input bg-background"
           />
         </label>
 
-        <label style={{ display: "grid", gap: 6, fontSize: 12 }}>
-          Border Radius
-          <div
-            style={{ display: "grid", gridTemplateColumns: "1fr 60px", gap: 8 }}
-          >
+        <label className="grid gap-2 text-xs">
+          Font Size
+          <div className="grid grid-cols-[1fr_72px] gap-2">
             <input
               type="range"
-              min={0}
-              max={48}
-              value={editor.borderRadius}
-              onChange={(event) =>
-                onBorderRadiusChange(Number(event.target.value))
-              }
+              min={12}
+              max={42}
+              value={editor.fontSize}
+              onChange={(event) => onFontSizeChange(Number(event.target.value))}
               disabled={!selected}
             />
             <input
               type="number"
-              min={0}
-              max={48}
-              value={editor.borderRadius}
-              onChange={(event) =>
-                onBorderRadiusChange(Number(event.target.value))
-              }
+              min={12}
+              max={42}
+              value={editor.fontSize}
+              onChange={(event) => onFontSizeChange(Number(event.target.value))}
               disabled={!selected}
-              style={{
-                borderRadius: 10,
-                border: "1px solid rgba(148, 163, 184, 0.3)",
-                background: "#111827",
-                color: "#e2e8f0",
-                padding: "6px 8px",
-              }}
+              className="rounded-md border border-input bg-background px-2 py-1 text-xs"
             />
           </div>
+        </label>
+
+        <label className="grid gap-2 text-xs">
+          Font Weight
+          <select
+            value={editor.fontWeight}
+            onChange={(event) => onFontWeightChange(Number(event.target.value))}
+            disabled={!selected}
+            className="rounded-md border border-input bg-background px-3 py-2 text-xs"
+          >
+            {[300, 400, 500, 600, 700].map((weight) => (
+              <option key={weight} value={weight}>
+                {weight}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
     </aside>
