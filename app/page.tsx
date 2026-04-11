@@ -73,16 +73,13 @@ export default function LandingPage() {
       <div className="w-full max-w-2xl">
         {/* Header */}
         <div className="mb-10 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-card px-4 py-1.5 text-xs text-muted-foreground">
-            <HugeiconsIcon icon={CodeIcon} strokeWidth={2} className="size-3.5" />
-            Visual Component Editor
-          </div>
+
           <h1 className="text-4xl font-bold tracking-tight">
             Paste. Edit. <span className="text-emerald-400">Ship.</span>
           </h1>
           <p className="mt-3 text-base text-muted-foreground">
             Paste any JSX component and visually edit its text, colors, and
-            typography — no code edits needed.
+            typography
           </p>
         </div>
 

@@ -52,7 +52,7 @@ export function WebsiteEditorSidebar({
             Save changes
           </span>
         </Button>
-        <Button
+        {/* <Button
           className="w-full justify-between"
           variant="outline"
           onClick={onGeneratePrompt}
@@ -62,7 +62,7 @@ export function WebsiteEditorSidebar({
             <HugeiconsIcon icon={ArrowUp01Icon} strokeWidth={2} />
             Generate prompt
           </span>
-        </Button>
+        </Button> */}
       </div>
     </div>
   );

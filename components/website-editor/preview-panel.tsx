@@ -1,14 +1,14 @@
 "use client";
 
-import {
-  PromptInput,
-  PromptInputBody,
-  PromptInputFooter,
-  PromptInputSubmit,
-  PromptInputTextarea,
-  PromptInputTools,
-  type PromptInputMessage,
-} from "@/components/ai-elements/prompt-input";
+// import {
+//   PromptInput,
+//   PromptInputBody,
+//   PromptInputFooter,
+//   PromptInputSubmit,
+//   PromptInputTextarea,
+//   PromptInputTools,
+//   type PromptInputMessage,
+// } from "@/components/ai-elements/prompt-input";
 import { CodeEditor, CodeEditorArea } from "@/components/chatcn/ai/code-editor";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -113,7 +113,7 @@ export function WebsiteEditorPreviewPanel({
                 className={cn(
                   "h-7 w-7",
                   selectionEnabled &&
-                  "border-blue-400/50 bg-blue-600 text-blue-100 hover:bg-blue-700",
+                    "border-blue-400/50 bg-blue-600 text-blue-100 hover:bg-blue-700",
                 )}
               >
                 <HugeiconsIcon
@@ -140,7 +140,7 @@ export function WebsiteEditorPreviewPanel({
               >
                 {previewContent}
               </div>
-              <div className="pointer-events-auto mt-4 flex justify-center">
+              {/* <div className="pointer-events-auto mt-4 flex justify-center">
                 <PromptInput
                   className="w-full max-w-[560px] rounded-2xl border border-border/60 bg-background shadow-lg"
                   onSubmit={onSubmit}
@@ -160,7 +160,7 @@ export function WebsiteEditorPreviewPanel({
                     <PromptInputSubmit />
                   </PromptInputFooter>
                 </PromptInput>
-              </div>
+              </div> */}
             </div>
           </TabsContent>
           <TabsContent value="code" className="flex-1 overflow-hidden p-5">
