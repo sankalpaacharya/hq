@@ -3,7 +3,7 @@
 import EditorPanel, { EditorState } from "@/components/editor-panel";
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowUp01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { Tick02Icon } from "@hugeicons/core-free-icons";
 
 export type WebsiteEditorSidebarProps = {
   editor: EditorState;
@@ -26,7 +26,6 @@ export function WebsiteEditorSidebar({
   onFontSizeChange,
   onFontWeightChange,
   onSaveChanges,
-  onGeneratePrompt,
 }: WebsiteEditorSidebarProps) {
   return (
     <div className="flex h-full w-80 flex-col border-r border-border/60 bg-background p-4">
@@ -52,17 +51,6 @@ export function WebsiteEditorSidebar({
             Save changes
           </span>
         </Button>
-        {/* <Button
-          className="w-full justify-between"
-          variant="outline"
-          onClick={onGeneratePrompt}
-          type="button"
-        >
-          <span className="flex items-center gap-2">
-            <HugeiconsIcon icon={ArrowUp01Icon} strokeWidth={2} />
-            Generate prompt
-          </span>
-        </Button> */}
       </div>
     </div>
   );

@@ -1,14 +1,5 @@
 "use client";
 
-// import {
-//   PromptInput,
-//   PromptInputBody,
-//   PromptInputFooter,
-//   PromptInputSubmit,
-//   PromptInputTextarea,
-//   PromptInputTools,
-//   type PromptInputMessage,
-// } from "@/components/ai-elements/prompt-input";
 import { CodeEditor, CodeEditorArea } from "@/components/chatcn/ai/code-editor";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -18,15 +9,12 @@ import { CodeIcon, Cursor01Icon, EyeIcon } from "@hugeicons/core-free-icons";
 import type { EditorState } from "@/components/editor-panel";
 import { WebsiteEditorSidebar } from "@/components/website-editor/sidebar";
 
-const PROMPT_TEXTAREA_ID = "website-editor-prompt";
-
 export type WebsiteEditorPreviewPanelProps = {
   previewContent: React.ReactNode;
   hostRef: React.RefObject<HTMLDivElement>;
   onMouseMove: React.MouseEventHandler<HTMLDivElement>;
   onMouseLeave: () => void;
   onClick: React.MouseEventHandler<HTMLDivElement>;
-  onSubmit: (message: PromptInputMessage) => void;
   source: string;
   onSourceChange: (value: string) => void;
   editor: EditorState;
@@ -37,7 +25,6 @@ export type WebsiteEditorPreviewPanelProps = {
   onFontSizeChange: (value: number) => void;
   onFontWeightChange: (value: number) => void;
   onSaveChanges: () => void;
-  onGeneratePrompt: () => void;
   activeTab: string;
   onTabChange: (value: string) => void;
   selectionEnabled: boolean;
@@ -50,7 +37,6 @@ export function WebsiteEditorPreviewPanel({
   onMouseMove,
   onMouseLeave,
   onClick,
-  onSubmit,
   source,
   onSourceChange,
   editor,
@@ -61,7 +47,6 @@ export function WebsiteEditorPreviewPanel({
   onFontSizeChange,
   onFontWeightChange,
   onSaveChanges,
-  onGeneratePrompt,
   activeTab,
   onTabChange,
   selectionEnabled,
@@ -78,7 +63,7 @@ export function WebsiteEditorPreviewPanel({
         onFontSizeChange={onFontSizeChange}
         onFontWeightChange={onFontWeightChange}
         onSaveChanges={onSaveChanges}
-        onGeneratePrompt={onGeneratePrompt}
+        onGeneratePrompt={() => {}}
       />
       <div className="relative flex h-full flex-1 flex-col">
         <Tabs
@@ -140,27 +125,6 @@ export function WebsiteEditorPreviewPanel({
               >
                 {previewContent}
               </div>
-              {/* <div className="pointer-events-auto mt-4 flex justify-center">
-                <PromptInput
-                  className="w-full max-w-[560px] rounded-2xl border border-border/60 bg-background shadow-lg"
-                  onSubmit={onSubmit}
-                >
-                  <PromptInputBody>
-                    <PromptInputTextarea
-                      id={PROMPT_TEXTAREA_ID}
-                      placeholder="Ask for a change..."
-                    />
-                  </PromptInputBody>
-                  <PromptInputFooter>
-                    <PromptInputTools>
-                      <span className="text-xs text-muted-foreground">
-                        Enter to send
-                      </span>
-                    </PromptInputTools>
-                    <PromptInputSubmit />
-                  </PromptInputFooter>
-                </PromptInput>
-              </div> */}
             </div>
           </TabsContent>
           <TabsContent value="code" className="flex-1 overflow-hidden p-5">
